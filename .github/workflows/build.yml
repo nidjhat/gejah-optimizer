@@ -1,0 +1,32 @@
+name: Build EXE
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install Libraries
+      run: |
+        pip install customtkinter
+        pip install pyinstaller
+        pip install psutil
+
+    - name: Build EXE
+      run: |
+        pyinstaller --onefile --windowed gejah_optimizer.py
+
+    - name: Upload EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: gejah_optimizer
+        path: dist/gejah_optimizer.exe
